@@ -58,6 +58,25 @@ const others = live.filter((p) => !p.featured);
 
 const badgeText = (p: Project) => (p.badges?.[0] ? `${p.badges[0].stage} · ${p.badges[0].platform}` : null);
 
+/* Now-list lines may contain [text](/projects#id) links. Split them into text and links. */
+function NowLine({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return (
+    <span>
+      {parts.map((part, i) => {
+        const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (!m) return part;
+        const id = m[2].split("#")[1] ?? m[2];
+        return (
+          <TrackedLink key={i} href={m[2]} internal event="home_project_clicked" data={{ project_id: id }}>
+            {m[1]}
+          </TrackedLink>
+        );
+      })}
+    </span>
+  );
+}
+
 function stageClass(stage: string) {
   return `stage stage-${stage.toLowerCase().replace(/\s+/g, "-")}`;
 }
@@ -121,7 +140,7 @@ export default function HomePage() {
             {site.currentFocus.map((item, i) => (
               <li key={item} className="now-row">
                 <span className="now-index" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
-                <span>{item}</span>
+                <NowLine text={item} />
               </li>
             ))}
           </ol>
