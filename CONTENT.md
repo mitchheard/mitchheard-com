@@ -4,7 +4,7 @@ All editable content lives in **`src/data/`**. No database required — edit the
 
 | What you want to change | File to edit |
 |------------------------|--------------|
-| Site name, tagline, portrait (`photo`, 4:5), "Now" list | `src/data/site.ts` |
+| Site name, tagline, portrait (`photo`, 4:5), "Now" list (write `[text](/projects#id)` in a line to link a word to a project) | `src/data/site.ts` |
 | Page titles, meta descriptions and link-preview text (`seo`); canonical site URL (`url`); share-card image (`shareImage` → `public/og.png`, 1200×630) | `src/data/site.ts` |
 | Public nav links | `src/data/nav.ts` |
 | **Dashboard** quick links & notes | `src/data/links.json` |

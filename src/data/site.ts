@@ -12,10 +12,10 @@ export const site = {
   resumeUrl: "" as string,
   /** Optional portrait, square. Drop a file at public/mitch.jpg and set this to "/mitch.jpg". */
   photo: "/mitch.jpg" as string,
-  /** "Now" list on the home page. Keeps the site feeling alive. Edit here. */
+  /** "Now" list on the home page. Keeps the site feeling alive. Edit here. Write [text](/projects#id) to link a word to a project. */
   currentFocus: [
     "Scaling a B2B2C real estate platform toward Series A",
-    "Getting Lellow and Watch Me ready for the App Store",
+    "Getting two apps, [Lellow](/projects#lellow) and [Watch Me](/projects#watch-me), ready for the App Store",
     "Finding out how little it takes to put a new idea in front of real users",
     "Cargo e-bike dad",
   ],
