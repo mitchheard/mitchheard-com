@@ -16,7 +16,7 @@ export const site = {
   currentFocus: [
     "Scaling a B2B2C real estate platform toward Series A",
     "Getting two apps, [Lellow](/projects#lellow) and [Watch Me](/projects#watch-me), ready for the App Store",
-    "Finding out how little it takes to put a new idea in front of real users",
+    "Testing how fast a new idea can reach real users",
     "Cargo e-bike dad",
   ],
   /** Shown under the "Now" label so the list reads as current. Update it when you edit the list. */
