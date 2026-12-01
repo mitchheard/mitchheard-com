@@ -194,8 +194,9 @@ code {
   line-height: 1.5;
   color: var(--sand);
   margin-top: 8px;
-  max-width: 200px;
 }
+/* Narrow only in the desktop gutter column; full width on phones so it doesn't wrap early. */
+@media (min-width: 768px) { .section-note { max-width: 200px; } }
 
 /* Now: numbered rows */
 .now-row {
