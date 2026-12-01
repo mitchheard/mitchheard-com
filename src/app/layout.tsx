@@ -4,6 +4,7 @@ import Script from "next/script";
 import { Footer } from "@/components/Footer";
 import { TopNav } from "@/components/TopNav";
 import { seo, shareImage, site } from "@/data/site";
+import { CONTENT_SECURITY_POLICY } from "@/lib/csp";
 import {
   UMAMI_BEFORE_SEND_NAME,
   UMAMI_BEFORE_SEND_SOURCE,
@@ -44,6 +45,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        {/* Production only: React's dev tooling needs eval, which this policy blocks. */}
+        {process.env.NODE_ENV === "production" ? (
+          <meta httpEquiv="Content-Security-Policy" content={CONTENT_SECURITY_POLICY} />
+        ) : null}
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
         <script dangerouslySetInnerHTML={{ __html: UMAMI_BEFORE_SEND_SOURCE }} />
         <Script
           src={`${UMAMI_INSTANCE_URL}/script.js`}
