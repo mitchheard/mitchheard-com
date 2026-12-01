@@ -284,6 +284,25 @@ code {
 @media (min-width: 640px) { .work-featured { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .work-featured .work-card-title { font-size: 26px; }
 .work-featured .work-card-desc { font-size: 15px; }
+/* Each featured project is one bordered tile (screenshot, name, description), so the image reads as
+   belonging to the title under it, and the space between tiles is bigger than the space inside one. */
+.work-featured { gap: 32px 24px; }
+.work-featured .work-card {
+  gap: 0;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.work-featured .work-card:hover { border-color: var(--sand-2); }
+.work-featured .work-card.has-shot .work-shot {
+  border: none;
+  border-bottom: 1px solid var(--rule-2);
+  border-radius: 0;
+}
+.work-featured .work-card:hover .work-shot { transform: none; }
+.work-featured .work-card .work-card-head { padding: 16px 18px 0; }
+.work-featured .work-card-desc { padding: 6px 18px 18px; }
 .work-rows { display: flex; flex-direction: column; }
 .work-row {
   display: grid;
