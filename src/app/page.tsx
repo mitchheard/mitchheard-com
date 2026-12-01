@@ -151,7 +151,7 @@ export default function HomePage() {
       <section className="section">
         <div>
           <h2 className="label">Projects</h2>
-          <p className="section-note">Small software I&rsquo;ve built, most of it under AvidX. <Link href="/projects">All of them</Link></p>
+          <p className="section-note">Small software I&rsquo;ve built, most of it under AvidX.</p>
         </div>
         <div className="flex flex-col gap-7">
           <div className="work-featured">
@@ -206,6 +206,9 @@ export default function HomePage() {
               <span className="stage stage-retired">Retired</span>
             </div>
           ))}
+          <p className="meta">
+            <Link href="/projects" className="tap">See all projects, including retired ones <span aria-hidden>&rarr;</span></Link>
+          </p>
         </div>
       </section>
     </article>
