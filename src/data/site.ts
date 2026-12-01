@@ -20,7 +20,7 @@ export const site = {
     "Cargo e-bike dad",
   ],
   /** Shown under the "Now" label so the list reads as current. Update it when you edit the list. */
-  nowUpdated: "Updated Nov 2026",
+  nowUpdated: "Updated Dec 2026",
 } as const;
 
 /** Link-preview card (LinkedIn, iMessage, Slack, X): 1200x630 at public/og.png. */
